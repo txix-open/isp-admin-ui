@@ -7,15 +7,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     base: env.PUBLIC_PATH || '/',
-    resolve: {
-      tsconfigPaths: true,
-      alias: {
-        path: 'path-browserify',
-        http: 'stream-http',
-        url: 'url/',
-        process: 'process/browser'
-      }
-    },
+    resolve: { tsconfigPaths: true },
     optimizeDeps: { exclude: [] },
     define: {
       __APP_ENV__: env.APP_ENV,

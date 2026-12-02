@@ -29,9 +29,14 @@ export default {
 - Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
 - Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
 1
-
-## Настройка окружения
+## Локальная альфа-сборка
 
 Используйте Node.js 24 (`nvm use`), затем `npm ci` и `npm run build`.
-Проект настроен на React 19, Vite 8.4 (Rolldown/Oxc), TypeScript 6 и ESLint 9.
-UI-киты подключаются из npm; локальные vendor-архивы не требуются.
+Приложение собирается Vite 8.4 (Rolldown/Oxc). Зависимости isp-ui-kit и isp-admin-ui-kit установлены из архивов в `vendor/`; сохраняйте их вместе с package-lock.json.
+Monaco 0.58 использует публичные пути workers в src/index.tsx.
+TypeScript 6, ESLint 9 и ReDoc 2 оставлены для совместимости текущих плагинов и собственного рендера документации.
+
+CSS колонок и SimpleBar уже входит в isp-ui-kit: повторные импорты и прямые зависимости приложения удалены. Node-полифилы и дополнительные overrides приложению больше не нужны.
+Версии исходников и контрольные суммы обоих архивов: [vendor/README.md](vendor/README.md).
+
+После обновления UI-пакетов запустите `npx playwright install chromium`, затем `npm run test:smoke`. Проверка собирает production-бандл и открывает его в Chromium на 1440 и 375 px с локальными API-ответами: вход, JSON Schema, ReDoc/Mermaid и настоящий Monaco в редакторе конфигурации, включая JSON worker и ошибки типов по схеме.
