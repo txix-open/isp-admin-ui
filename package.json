@@ -20,7 +20,7 @@
     "axios": "^1.20.0",
     "buffer": "^6.0.3",
     "dayjs": "^1.11.10",
-    "isp-admin-ui-kit": "^1.16.0",
+    "isp-admin-ui-kit": "^1.16.1",
     "isp-ui-kit": "^2.3.3",
     "monaco-editor": "^0.55.1",
     "path-browserify": "^1.0.1",
